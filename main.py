@@ -19,11 +19,15 @@ Attention: If the number """
 
 def increment_string(strng):
     if strng == "":
-        return "1"
-    
-    #TODO implement here
-    
-    return ""
+        return "1"    
+    letters= strng.rstrip('0123456789')
+    numbers= strng[len(letters):]
+    if numbers== "" :
+        return letters + "1"
+    increment= str(int(numbers)+ 1)
+    #for zeroes before a number
+    increment= increment.zfill(len(numbers))
+    return letters+increment
 
 """
 implement the function below to :
@@ -31,8 +35,13 @@ implement the function below to :
     example: "aba" -> {"a": 2, "b": 1}
 """
 def count_letters(string):
-    #TODO implement here
-    return {}
+    if not isinstance(string, str):
+        raise TypeError("Enter a string")
+    number = {}
+    for char in string:
+        if char.isalpha():
+            number[char]= number.get(char,0) +1
+    return number
     
 """implement the function below to :
     return a list of sums of each consecutive pair in the list
@@ -40,8 +49,11 @@ def count_letters(string):
     """
     
 def sum_consecutives(s):
-    #TODO implement here
-    return []
+    sumlist=[]
+    first_second= len(s) -1
+    for i in range(first_second):
+        sumlist.append(s[i]+ s[i+1])
+    return sumlist
     
 """implement the function below to :
     return the number of unique words in a string
@@ -50,6 +62,10 @@ def sum_consecutives(s):
     """
     
 def count_unique(string):
-       
-    #TODO implement here
-    return 0
+    if not isinstance(string, str):
+        raise TypeError("Enter a string.")
+    
+    split_string= string.split()
+    new_string=set(split_string)
+    count= len(new_string)
+    return count
